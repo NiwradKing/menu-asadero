@@ -154,7 +154,7 @@ body.abierto #panel{transform:none}
 
 <button id="fab" aria-label="Abrir pedido">🛒 <span>Mi pedido</span> <span class="n" id="cnt">0</span> <span id="fabTotal"></span></button>
 <div id="scrim"></div>
-<aside id="panel" aria-label="Tu pedido" aria-hidden="true">
+<aside id="panel" aria-label="Tu pedido" aria-hidden="true" inert>
   <header><h2>Tu pedido</h2><button id="cerrar" aria-label="Cerrar">×</button></header>
   <ul id="lista"></ul>
   <footer>
@@ -168,8 +168,8 @@ body.abierto #panel{transform:none}
 
 <script>
 // ===== CONFIGURACIÓN =====
-const WHATSAPP = "573132640269"; 
 
+const WHATSAPP = "573132640269"; 
 
 const CATEGORIAS = ["Carnes a la Llanera","Entradas","Bebidas"];
 const u = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=70`;
@@ -255,7 +255,9 @@ $("#vaciar").onclick = () => { carrito = {}; render(); };
 
 function abrir(v){
   document.body.classList.toggle("abierto", v);
-  $("#panel").setAttribute("aria-hidden", !v);
+  const panel = $("#panel");
+  panel.setAttribute("aria-hidden", !v);
+  panel.inert = !v;
 }
 $("#fab").onclick = () => abrir(true);
 $("#navPedido").onclick = e => { e.preventDefault(); abrir(true); };
@@ -265,6 +267,11 @@ document.addEventListener("keydown", e => { if(e.key==="Escape") abrir(false); }
 // ===== WHATSAPP =====
 $("#enviar").onclick = () => {
   const its = items(); if(!its.length) return;
+  const numeroLimpio = WHATSAPP.replace(/\D/g, "");
+  if(numeroLimpio.length < 10){
+    alert("Por favor configura un número de WhatsApp válido en el código.");
+    return;
+  }
   const total = its.reduce((s,i)=>s+i.precio*i.q,0);
   const nombre = $("#nombre").value.trim();
   const nota = $("#nota").value.trim();
@@ -274,7 +281,7 @@ $("#enviar").onclick = () => {
   its.forEach(i => { msg += `• ${i.q} x ${i.nombre} — ${cop(i.precio*i.q)}\n`; });
   msg += `\n💰 *Total: ${cop(total)}*`;
   if(nota) msg += `\n📝 Notas: ${nota}`;
-  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  window.open(`https://wa.me/${numeroLimpio}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 };
 
 pintarTabs(); pintarGrid(); render();
