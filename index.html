@@ -119,17 +119,17 @@ body.abierto #panel{transform:none}
 
 <header class="hero" id="inicio">
   <div class="wrap">
-    <h1>Carne al fuego, sabor del Llano</h1>
-    <p class="lead">Mamona, cachama y costilla asadas a la leña, con yuca, plátano y hogao. Pide aquí y te lo alistamos.</p>
+    <h1>Carnes al fuego</h1>
+    <p class="lead">Mamona, cachama y costilla asadas en leña, con yuca, plátano y hogao. Pide aquí y te lo alistamos.</p>
     <div class="hero-row">
       <a class="btn btn-brasa" href="#menu">Ver el menú</a>
       <a class="btn btn-claro" target="_blank" rel="noopener" id="mapa"
          href="https://www.google.com/maps/search/?api=1&query=Granada+Meta+Colombia">📍 Cómo llegar</a>
     </div>
     <div class="horarios">
-      <div><b>Lunes a jueves</b>11:00 a.m. – 9:00 p.m.</div>
-      <div><b>Viernes y sábado</b>11:00 a.m. – 11:00 p.m.</div>
-      <div><b>Domingos y festivos</b>10:00 a.m. – 6:00 p.m.</div>
+      <div><b>Lunes a jueves</b>11:00 a.m. – 5:00 p.m.</div>
+      <div><b>Viernes y sábado</b>11:00 a.m. – 5:00 p.m.</div>
+      <div><b>Domingos y festivos</b>10:00 a.m. – 5:00 p.m.</div>
     </div>
   </div>
 </header>
@@ -171,13 +171,13 @@ body.abierto #panel{transform:none}
 
 const WHATSAPP = "573132640269"; 
 
-const CATEGORIAS = ["Carnes a la Llanera","Entradas","Bebidas"];
+const CATEGORIAS = ["Carnes","Entradas","Bebidas"];
 const u = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=70`;
 const PLATOS = [
-  {id:1,cat:"Carnes a la Llanera",nombre:"Mamona a la llanera",emoji:"🥩",img:u("photo-1558030006-450675393462"),desc:"Ternera joven asada lentamente a la leña. Con yuca, papa criolla y guiso.",precio:48000},
-  {id:2,cat:"Carnes a la Llanera",nombre:"Costilla de cerdo BBQ",emoji:"🍖",img:u("photo-1544025162-d76694265947"),desc:"Costillar ahumado, glaseado con melao de caña. Acompañado de plátano maduro.",precio:42000},
-  {id:3,cat:"Carnes a la Llanera",nombre:"Picada llanera para 2",emoji:"🍢",img:u("photo-1555939594-58d7cb561ad1"),desc:"Carne, cerdo, chorizo, morcilla, yuca y papa. Ideal para compartir.",precio:72000},
-  {id:4,cat:"Carnes a la Llanera",nombre:"Cachama asada",emoji:"🐟",img:u("photo-1519708227418-c8fd9a32b7a2"),desc:"Pescado del río asado entero en hoja, con patacón y ensalada fresca.",precio:38000},
+  {id:1,cat:"Carnes",nombre:"Carne a la mamona",emoji:"🥩",img:u("photo-1558030006-450675393462"),desc:"Ternera joven asada lentamente a la leña. Con yuca, papa criolla y guiso.",precio:48000},
+  {id:2,cat:"Carnes",nombre:"Costilla de cerdo BBQ",emoji:"🍖",img:u("photo-1544025162-d76694265947"),desc:"Costillar ahumado, glaseado con melao de caña. Acompañado de plátano maduro.",precio:42000},
+  {id:3,cat:"Carnes",nombre:"Picada llanera para 2",emoji:"🍢",img:u("photo-1555939594-58d7cb561ad1"),desc:"Carne, cerdo, chorizo, morcilla, yuca y papa. Ideal para compartir.",precio:72000},
+  {id:4,cat:"Carnes",nombre:"Cachama asada",emoji:"🐟",img:u("photo-1519708227418-c8fd9a32b7a2"),desc:"Pescado del río asado entero en hoja, con patacón y ensalada fresca.",precio:38000},
   {id:5,cat:"Entradas",nombre:"Empanadas de carne (3)",emoji:"🥟",img:u("photo-1604467715878-83e57e8bc129"),desc:"Maíz crocante con relleno de carne y papa. Con ají casero.",precio:9000},
   {id:6,cat:"Entradas",nombre:"Yuca frita con hogao",emoji:"🍟",img:u("photo-1630384060421-cb20d0e0649d"),desc:"Yuca dorada por fuera y suave por dentro, con salsa criolla.",precio:11000},
   {id:7,cat:"Entradas",nombre:"Patacones con hogao",emoji:"🍌",img:u("photo-1583224994076-0a3a9a6ab5b4"),desc:"Plátano verde frito y aplastado, con queso costeño y hogao.",precio:12000},
