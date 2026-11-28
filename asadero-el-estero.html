@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asadero El Estero · Cocina llanera</title>
+<meta name="description" content="Carne a la llanera, mamona y cachama al fuego de leña. Pide por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pasto:#2f4a2a; --ceniza:#1f1b16; --brasa:#c2410c; --sabana:#e9d9b0;
+  --crema:#fbf6ea; --tinta:#2a241c; --suave:#6b6254; --linea:#e4d8bd;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Nunito Sans',system-ui,sans-serif;background:var(--crema);color:var(--tinta);line-height:1.55;padding-bottom:90px}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.1}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brasa);outline-offset:2px}
+.wrap{width:min(1080px,100% - 2rem);margin-inline:auto}
+
+/* Nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(31,27,22,.94);backdrop-filter:blur(8px);color:var(--sabana)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:'Fraunces',serif;font-weight:800;font-size:1.2rem;text-decoration:none}
+nav ul{display:flex;gap:1.4rem;list-style:none;font-weight:600;font-size:.95rem}
+nav ul a{text-decoration:none;padding:.4rem 0;border-bottom:2px solid transparent}
+nav ul a:hover{border-color:var(--brasa)}
+@media(max-width:560px){nav ul{gap:.9rem;font-size:.85rem}.logo{font-size:1rem}}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;padding:90px 0 3rem;
+  background:linear-gradient(180deg,rgba(31,27,22,.25),rgba(31,27,22,.88)),
+  url('https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1600&q=70') center/cover,
+  linear-gradient(135deg,var(--pasto),var(--ceniza))}
+.hero h1{font-size:clamp(2.6rem,9vw,5.5rem);font-weight:800;max-width:12ch}
+.hero p.lead{font-size:clamp(1.05rem,2.5vw,1.3rem);max-width:46ch;margin:1rem 0 1.6rem;color:#f1e7cc}
+.hero-row{display:flex;flex-wrap:wrap;gap:1rem;align-items:stretch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;cursor:pointer;font:700 1rem 'Nunito Sans',sans-serif;
+  padding:.85rem 1.4rem;border-radius:999px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-brasa{background:var(--brasa);color:#fff}.btn-brasa:hover{background:#9a3412}
+.btn-claro{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn-claro:hover{background:rgba(255,255,255,.26)}
+.horarios{margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem;max-width:560px}
+.horarios div{background:rgba(251,246,234,.12);border-left:3px solid var(--brasa);padding:.6rem .9rem;border-radius:0 8px 8px 0;font-size:.95rem}
+.horarios b{display:block;font-size:.8rem;color:var(--sabana);font-weight:600}
+
+/* Menú */
+section.menu{padding:4rem 0 2rem}
+.menu h2{font-size:clamp(2rem,6vw,3rem);color:var(--pasto)}
+.menu .sub{color:var(--suave);margin:.5rem 0 1.5rem;max-width:52ch}
+.tabs{display:flex;gap:.6rem;overflow-x:auto;padding-bottom:.5rem;margin-bottom:1.5rem;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1.5px solid var(--pasto);background:transparent;color:var(--pasto);font:700 .95rem 'Nunito Sans',sans-serif;padding:.55rem 1.1rem;border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--pasto);color:var(--crema)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem}
+.card{background:#fff;border:1px solid var(--linea);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .foto{aspect-ratio:4/3;background:linear-gradient(135deg,var(--sabana),#d6bf86);display:grid;place-items:center;font-size:3rem;overflow:hidden}
+.card .foto img{width:100%;height:100%;object-fit:cover}
+.card .info{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.card h3{font-size:1.25rem}
+.card p{color:var(--suave);font-size:.93rem;flex:1}
+.card .pie{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.6rem}
+.precio{font-weight:700;font-size:1.1rem;color:var(--brasa)}
+.btn-add{background:var(--ceniza);color:var(--sabana);padding:.6rem 1rem;font-size:.9rem}
+.btn-add:hover{background:var(--pasto)}
+
+footer{background:var(--ceniza);color:var(--sabana);padding:2.5rem 0;margin-top:3rem;text-align:center;font-size:.92rem}
+footer small{display:block;margin-top:.6rem;color:#a89c82}
+
+/* Carrito */
+#fab{position:fixed;right:1rem;bottom:1rem;z-index:60;background:var(--brasa);color:#fff;border:0;border-radius:999px;
+  padding:.9rem 1.3rem;font:700 1rem 'Nunito Sans',sans-serif;cursor:pointer;display:flex;gap:.6rem;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#fab .n{background:#fff;color:var(--brasa);border-radius:999px;min-width:1.6rem;height:1.6rem;display:grid;place-items:center;font-size:.85rem}
+#fab.bump{animation:bump .3s}
+@keyframes bump{50%{transform:scale(1.12)}}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
+#panel{position:fixed;z-index:80;background:var(--crema);display:flex;flex-direction:column;
+  right:0;top:0;bottom:0;width:min(420px,100%);transform:translateX(100%);transition:transform .3s ease}
+body.abierto #scrim{opacity:1;pointer-events:auto}
+body.abierto #panel{transform:none}
+#panel header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid var(--linea)}
+#panel header h2{font-size:1.4rem}
+#cerrar{background:none;border:0;font-size:1.8rem;cursor:pointer;color:var(--tinta);line-height:1}
+#lista{flex:1;overflow-y:auto;padding:1rem 1.2rem;list-style:none}
+#lista li{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;padding:.8rem 0;border-bottom:1px dashed var(--linea)}
+#lista .nom{font-weight:700}
+#lista .sub{color:var(--suave);font-size:.88rem}
+.qty{display:flex;align-items:center;gap:.5rem;grid-column:1/-1}
+.qty button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--pasto);background:#fff;font-size:1.1rem;cursor:pointer;color:var(--pasto)}
+.vacio{color:var(--suave);text-align:center;padding:2rem 0}
+#panel footer{background:#fff;border-top:1px solid var(--linea);padding:1rem 1.2rem;margin:0;text-align:left;color:var(--tinta)}
+.total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:700;margin-bottom:.7rem}
+#panel footer label{display:block;font-size:.85rem;color:var(--suave);margin-bottom:.6rem}
+#panel footer input,#panel footer textarea{width:100%;margin-top:.2rem;padding:.6rem;border:1.5px solid var(--linea);border-radius:8px;font:inherit;background:var(--crema)}
+.btn-wa{width:100%;background:#1faa59;color:#fff}.btn-wa:hover{background:#178a47}
+.btn-wa[disabled]{opacity:.45;cursor:not-allowed}
+.link-vaciar{background:none;border:0;color:var(--suave);text-decoration:underline;cursor:pointer;margin-top:.6rem;font:inherit;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#inicio">Asadero El Estero</a>
+    <ul>
+      <li><a href="#menu">Menú</a></li>
+      <li><a href="#inicio">Horarios</a></li>
+      <li><a href="#pedido" id="navPedido">Mi pedido</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <h1>Carne al fuego, sabor del Llano</h1>
+    <p class="lead">Mamona, cachama y costilla asadas a la leña, con yuca, plátano y hogao. Pide aquí y te lo alistamos.</p>
+    <div class="hero-row">
+      <a class="btn btn-brasa" href="#menu">Ver el menú</a>
+      <a class="btn btn-claro" target="_blank" rel="noopener" id="mapa"
+         href="https://www.google.com/maps/search/?api=1&query=Granada+Meta+Colombia">📍 Cómo llegar</a>
+    </div>
+    <div class="horarios">
+      <div><b>Lunes a jueves</b>11:00 a.m. – 9:00 p.m.</div>
+      <div><b>Viernes y sábado</b>11:00 a.m. – 11:00 p.m.</div>
+      <div><b>Domingos y festivos</b>10:00 a.m. – 6:00 p.m.</div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2>Lo que sale de la parrilla</h2>
+    <p class="sub">Elige tus platos y agrégalos al pedido. Precios en pesos colombianos.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Asadero El Estero · Granada, Meta
+    <small>Demo de página para restaurante. Imágenes de referencia.</small>
+  </div>
+</footer>
+
+<button id="fab" aria-label="Abrir pedido">🛒 <span>Mi pedido</span> <span class="n" id="cnt">0</span> <span id="fabTotal"></span></button>
+<div id="scrim"></div>
+<aside id="panel" aria-label="Tu pedido" aria-hidden="true">
+  <header><h2>Tu pedido</h2><button id="cerrar" aria-label="Cerrar">×</button></header>
+  <ul id="lista"></ul>
+  <footer>
+    <div class="total"><span>Total</span><span id="total">$0</span></div>
+    <label>Tu nombre<input id="nombre" type="text" placeholder="Ej: Carlos"></label>
+    <label>Notas (punto de la carne, sin picante…)<textarea id="nota" rows="2"></textarea></label>
+    <button class="btn btn-wa" id="enviar" disabled>Enviar pedido por WhatsApp</button>
+    <button class="link-vaciar" id="vaciar">Vaciar pedido</button>
+  </footer>
+</aside>
+
+<script>
+// ===== CONFIGURACIÓN =====
+const WHATSAPP = "573132640269"; 
+
+const CATEGORIAS = ["Carnes a la Llanera","Entradas","Bebidas"];
+const u = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=70`;
+const PLATOS = [
+  {id:1,cat:"Carnes a la Llanera",nombre:"Mamona a la llanera",emoji:"🥩",img:u("photo-1558030006-450675393462"),desc:"Ternera joven asada lentamente a la leña. Con yuca, papa criolla y guiso.",precio:48000},
+  {id:2,cat:"Carnes a la Llanera",nombre:"Costilla de cerdo BBQ",emoji:"🍖",img:u("photo-1544025162-d76694265947"),desc:"Costillar ahumado, glaseado con melao de caña. Acompañado de plátano maduro.",precio:42000},
+  {id:3,cat:"Carnes a la Llanera",nombre:"Picada llanera para 2",emoji:"🍢",img:u("photo-1555939594-58d7cb561ad1"),desc:"Carne, cerdo, chorizo, morcilla, yuca y papa. Ideal para compartir.",precio:72000},
+  {id:4,cat:"Carnes a la Llanera",nombre:"Cachama asada",emoji:"🐟",img:u("photo-1519708227418-c8fd9a32b7a2"),desc:"Pescado del río asado entero en hoja, con patacón y ensalada fresca.",precio:38000},
+  {id:5,cat:"Entradas",nombre:"Empanadas de carne (3)",emoji:"🥟",img:u("photo-1604467715878-83e57e8bc129"),desc:"Maíz crocante con relleno de carne y papa. Con ají casero.",precio:9000},
+  {id:6,cat:"Entradas",nombre:"Yuca frita con hogao",emoji:"🍟",img:u("photo-1630384060421-cb20d0e0649d"),desc:"Yuca dorada por fuera y suave por dentro, con salsa criolla.",precio:11000},
+  {id:7,cat:"Entradas",nombre:"Patacones con hogao",emoji:"🍌",img:u("photo-1583224994076-0a3a9a6ab5b4"),desc:"Plátano verde frito y aplastado, con queso costeño y hogao.",precio:12000},
+  {id:8,cat:"Bebidas",nombre:"Jugo de maracuyá",emoji:"🥤",img:u("photo-1546171753-97d7676e4602"),desc:"Natural, en agua o en leche. Pregunta por el endulzante.",precio:7000},
+  {id:9,cat:"Bebidas",nombre:"Limonada de coco",emoji:"🥥",img:u("photo-1621263764928-df1444c5e859"),desc:"Cremosa y helada, hecha al momento.",precio:10000},
+  {id:10,cat:"Bebidas",nombre:"Gaseosa 400 ml",emoji:"🧃",img:u("photo-1581636625402-29b2a704ef13"),desc:"Cola, naranja o lima limón.",precio:4500}
+];
+
+// ===== UTILIDADES =====
+const cop = n => "$" + n.toLocaleString("es-CO");
+const $ = s => document.querySelector(s);
+let carrito = {};   // {id: cantidad}
+let catActual = CATEGORIAS[0];
+
+// ===== MENÚ =====
+function pintarTabs(){
+  $("#tabs").innerHTML = CATEGORIAS.map(c =>
+    `<button class="tab" role="tab" aria-selected="${c===catActual}" data-cat="${c}">${c}</button>`).join("");
+}
+function pintarGrid(){
+  $("#grid").innerHTML = PLATOS.filter(p => p.cat===catActual).map(p => `
+    <article class="card">
+      <div class="foto"><img src="${p.img}" alt="${p.nombre}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${p.emoji}'))"></div>
+      <div class="info">
+        <h3>${p.nombre}</h3>
+        <p>${p.desc}</p>
+        <div class="pie">
+          <span class="precio">${cop(p.precio)}</span>
+          <button class="btn btn-add" data-id="${p.id}">Agregar al pedido</button>
+        </div>
+      </div>
+    </article>`).join("");
+}
+$("#tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if(!b) return;
+  catActual = b.dataset.cat; pintarTabs(); pintarGrid();
+});
+$("#grid").addEventListener("click", e => {
+  const b = e.target.closest(".btn-add"); if(!b) return;
+  const id = +b.dataset.id;
+  carrito[id] = (carrito[id]||0) + 1;
+  render();
+  const f = $("#fab"); f.classList.remove("bump"); void f.offsetWidth; f.classList.add("bump");
+});
+
+// ===== CARRITO =====
+function items(){ return Object.entries(carrito).map(([id,q]) => ({...PLATOS.find(p=>p.id==id), q})); }
+function render(){
+  const its = items();
+  const total = its.reduce((s,i)=>s+i.precio*i.q,0);
+  const cant = its.reduce((s,i)=>s+i.q,0);
+  $("#cnt").textContent = cant;
+  $("#fabTotal").textContent = cant ? "· "+cop(total) : "";
+  $("#total").textContent = cop(total);
+  $("#enviar").disabled = !cant;
+  $("#lista").innerHTML = its.length ? its.map(i => `
+    <li>
+      <div><div class="nom">${i.nombre}</div><div class="sub">${cop(i.precio)} c/u</div></div>
+      <strong>${cop(i.precio*i.q)}</strong>
+      <div class="qty">
+        <button data-a="menos" data-id="${i.id}" aria-label="Quitar uno">−</button>
+        <span>${i.q}</span>
+        <button data-a="mas" data-id="${i.id}" aria-label="Agregar uno">+</button>
+      </div>
+    </li>`).join("") : `<li class="vacio" style="display:block">Aún no has agregado platos.</li>`;
+}
+$("#lista").addEventListener("click", e => {
+  const b = e.target.closest("button[data-a]"); if(!b) return;
+  const id = b.dataset.id;
+  carrito[id] += b.dataset.a==="mas" ? 1 : -1;
+  if(carrito[id] <= 0) delete carrito[id];
+  render();
+});
+$("#vaciar").onclick = () => { carrito = {}; render(); };
+
+function abrir(v){
+  document.body.classList.toggle("abierto", v);
+  $("#panel").setAttribute("aria-hidden", !v);
+}
+$("#fab").onclick = () => abrir(true);
+$("#navPedido").onclick = e => { e.preventDefault(); abrir(true); };
+$("#cerrar").onclick = $("#scrim").onclick = () => abrir(false);
+document.addEventListener("keydown", e => { if(e.key==="Escape") abrir(false); });
+
+// ===== WHATSAPP =====
+$("#enviar").onclick = () => {
+  const its = items(); if(!its.length) return;
+  const total = its.reduce((s,i)=>s+i.precio*i.q,0);
+  const nombre = $("#nombre").value.trim();
+  const nota = $("#nota").value.trim();
+  let msg = "🔥 *Nuevo pedido – Asadero El Estero*\n";
+  if(nombre) msg += `👤 Cliente: ${nombre}\n`;
+  msg += "\n";
+  its.forEach(i => { msg += `• ${i.q} x ${i.nombre} — ${cop(i.precio*i.q)}\n`; });
+  msg += `\n💰 *Total: ${cop(total)}*`;
+  if(nota) msg += `\n📝 Notas: ${nota}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+};
+
+pintarTabs(); pintarGrid(); render();
+</script>
+</body>
+</html>
